@@ -1,0 +1,11 @@
+# How to start?
+1. [Stripper configuration](https://github.com/dfuribez/crypto-stripper/wiki/Configuration)
+2. 
+3. 
+
+# Examples
+
+- Bypassing asymmetric encryption
+- Bypassing signature verification
+- Bypassing symmetric encryption
+- Using automatic tools
