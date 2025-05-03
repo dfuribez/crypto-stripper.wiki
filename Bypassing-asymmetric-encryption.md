@@ -76,5 +76,41 @@ openssl rsa -in privatekey.pem -out publickey.pub -pubout
 ```
 
 ### Forcing the client to use our key
+We will implement a response script, in Stripper's main tab, generate a new template (we will be using Java Script). Since this is a response script, the logic needs to be implemented inside the `decrypt` function
+
+```js
+// Crypto Stripper
+// Examples: https://github.com/dfuribez/crypto-stripper/wiki#examples
+
+let fs = require("fs");
+
+let GENERATED_PUBLIC_KEY = `<generated public key here>`
+
+// Function that performs the decryption
+function decrypt(body, headers, params, statusCode, reasonPhrase, url, messageId) {
+    let replaceResponse = true;  // only used in responses
+    // make sure we only modify the response for /handshake
+    if (url.includes("/handshake")) {
+        let jsonBody = JSON.parse(body)
+        let originalKey = jsonBody.publicKey
+
+        // Store the original public key for later use
+        fs.writeFileSync("originalKey", originalKey)
+
+        // Replace the public key
+        jsonBody.publicKey = GENERATED_PUBLIC_KEY
+
+        // Stringify the new body
+        body = JSON.stringify(jsonBody)
+    }
+    
+    return [body, headers, params, statusCode, reasonPhrase, replaceResponse]
+}
+
+(...)
+```
+
+>[!important]
+> df
 
 
