@@ -38,8 +38,12 @@ In this case, by inspecting the application, we can observe a request to `/hands
 <img src="https://github.com/user-attachments/assets/d3efc3d2-1d44-45de-95ba-5366a990792b">
 </p>
 
+### Genereting new keys
+Now that we know where the public key (our target) is, the next step is to generate a new public/private key pair.
 
-```sh
+But first, we need to know the original key size. We will use openssl, save the key as key.pem, and then run the following command:
+
+```sh{2}
 > openssl rsa -noout -text -pubin -in key
 Public-Key: (2048 bit)
 Modulus:
@@ -63,3 +67,14 @@ Modulus:
     3b:4b
 Exponent: 65537 (0x10001)
 ```
+
+Now that we know the key size is 2048 bits, we can proceed to generate the keys. We will use the following `openssl` commands that will generate two files `privatekey.pem` and `publickey.pub`
+
+```sh
+openssl genrsa -out privatekey.pem <length>
+openssl rsa -in privatekey.pem -out publickey.pub -pubout
+```
+
+### Forcing the client to use our key
+
+
