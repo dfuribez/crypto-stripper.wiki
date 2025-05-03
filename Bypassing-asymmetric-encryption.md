@@ -88,9 +88,10 @@ let GENERATED_PUBLIC_KEY = `<generated public key here>`
 
 // Function that performs the decryption
 function decrypt(body, headers, params, statusCode, reasonPhrase, url, messageId) {
-    let replaceResponse = true;  // only used in responses
+    let replaceResponse = false;  // only used in responses
     // make sure we only modify the response for /handshake
     if (url.includes("/handshake")) {
+        replaceResponse = true
         let jsonBody = JSON.parse(body)
         let originalKey = jsonBody.publicKey
 
@@ -111,6 +112,6 @@ function decrypt(body, headers, params, statusCode, reasonPhrase, url, messageId
 ```
 
 >[!important]
-> df
+> Make sure `repaceResponse` is set to `true`; otherwise, Stripper will only modify the response inside the Repeater while the client will still receive the original response, causing the bypass to fail.
 
 
