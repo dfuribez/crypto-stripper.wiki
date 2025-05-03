@@ -114,4 +114,51 @@ function decrypt(body, headers, params, statusCode, reasonPhrase, url, messageId
 >[!important]
 > Make sure `repaceResponse` is set to `true`; otherwise, Stripper will only modify the response inside the Repeater while the client will still receive the original response, causing the bypass to fail.
 
+### Writing the request script
+#### Decrypt function
+Here, the decryption is done using the ***generated private key***
 
+```js
+// Crypto Stripper
+// Examples: https://github.com/dfuribez/crypto-stripper/wiki#examples
+
+let fs = require("fs");
+let crypto = require("crypto");
+
+let GENERATED_PRIVATE_KEY = `<generated private key>`
+
+// Function that performs the decryption
+function decrypt(body, headers, params, statusCode, reasonPhrase, url, messageId) {
+    let replaceResponse = false;  // only used in responses
+    // if the endpoint is /handshake return the request as is
+    if (url.includes("/handshake")) {
+        return [body, headers, params, statusCode, reasonPhrase, replaceResponse]
+    }
+
+    let jsonBody = JSON.parse(body)
+    let rsaConfig = {
+        key: GENERATED_PRIVATE_KEY,  // use the generated private key
+        padding: crypto.constants.RSA_PKCS1_PADDING
+    }
+    // Decrypt the parameters
+    let username = crypto.privateDecrypt(rsaConfig,
+        Buffer.from(jsonBody.username, "base64")
+    ).toString()
+
+    let password = crypto.privateDecrypt(rsaConfig,
+        Buffer.from(jsonBody.password, "base64")
+    ).toString()
+
+    console.error("dec: " + username)
+
+    // Generate and stringify the new body
+    jsonBody.password = password
+    jsonBody.username = username
+
+    body = JSON.stringify(jsonBody)
+
+    return [body, headers, params, statusCode, reasonPhrase, replaceResponse]
+}
+
+(...)
+```
