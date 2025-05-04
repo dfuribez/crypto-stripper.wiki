@@ -71,3 +71,38 @@ This can be confirmed by examining the request.
 ## Writing the request script
 Lets start writing the script responsible for handling the request.
 
+First lets retrieve the key. To do this, we need to filter the `headers` list using the following function
+
+```js
+function getHeaderValue(headers, name) {
+  for (let header of headers) {
+    if (header.startsWith(name)) {
+      return header.split(": ")[1]
+    }
+  }
+  return ""
+}
+```
+
+Next, lets implement the `decrypt` function. Remember, the result of this function is what you'll see as "plain text" inside the proxy and repeater.
+
+```js
+function decrypt(body, headers, params, statusCode, reasonPhrase, url, messageId) {
+    let replaceResponse = false;  // only used in responses
+    // Retrieves the key
+    let key = getHeaderValue(headers, "x-key");
+    console.error(key);
+    let jsonBody = JSON.parse(body)
+    
+    // Decrypt the parameters with the key
+    jsonBody.username = CryptoJS.AES.decrypt(
+      jsonBody.username, key).toString(CryptoJS.enc.Utf8)
+    jsonBody.password = CryptoJS.AES.decrypt(
+      jsonBody.password, key).toString(CryptoJS.enc.Utf8)
+
+    // Stringify the new body
+    body = JSON.stringify(jsonBody)
+
+    return [body, headers, params, statusCode, reasonPhrase, replaceResponse]
+}
+```
