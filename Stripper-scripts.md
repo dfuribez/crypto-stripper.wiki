@@ -22,3 +22,13 @@ This function is called whenever the data needs to be displayed in plain text to
 >This function is only implemented in request scripts
 
 This function is called before the request is sent to the server, as the plain-text request modified by the pentester needs to be re-encrypted for the server to process it correctly
+
+# Return values
+Both functions need to return the response/request data to recreate the new response/request.
+
+The expected parameters that must to be returned are: `body`, `headers`, `params`, `statusCode`, `reasonPhrase`, `replaceResponse`
+
+Inside the function, these parameters can be modified, but make sure they are returned with the same type as they were received, if no modification for a specific parameter is needed just return the original parameter.
+
+>[!important]
+>`replaceResponse` is a special parameter, it is not received when the function is called, and if it is not explicitly returned it will default to `false`.<br>This parameter tells the extension to replace the response on the fly before it reaches the client (if it is set to `true`). It is useful for certain bypasses such as [client-side bypass]() or [asymmetric encryption bypass](https://github.com/dfuribez/crypto-stripper/wiki/Bypassing-asymmetric-encryption), but be careful if the wrong response is sent to the client, an error may occur.
