@@ -21,3 +21,33 @@ Since the first scenario is trivial, we will focus on the second one. There are 
 
 # Playground
 We will be focusing on the `Random KEY` section of the <a href="https://github.com/dfuribez/crypto-sripper-playground" target="_blank">playground</a>
+
+## Locating the key
+
+```js
+async function randomKey(username, password) {
+  var key = CryptoJS.lib.WordArray.random(32).toString()
+  var encUser = CryptoJS.AES.encrypt(username, key).toString()
+  var encPass = CryptoJS.AES.encrypt(password, key).toString()
+
+  let request = await fetch("random", {
+    method: "post",
+    headers: {
+      "x-key": key,
+      "content-type": "application/json"
+    },
+    body: JSON.stringify({
+      username: encUser,
+      password: encPass,
+      source: "2"
+    })
+  })
+
+  let response = await request.text();
+
+  let decrypted_response = CryptoJS.AES.decrypt(
+    response, key).toString(CryptoJS.enc.Utf8)
+
+  document.getElementById("response").innerText = decrypted_response
+}
+```
