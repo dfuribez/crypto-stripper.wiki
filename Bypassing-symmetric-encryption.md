@@ -131,3 +131,5 @@ function encrypt(body, headers, params, statusCode, reasonPhrase, url, messageId
 }
 ```
 
+>[!important]
+>In `Stripper`, response and request scripts are independent, so the reponse script cannot access the request headers to retrieve the key.<br> This is where the `messageId` becomes useful, as it is a numeric value that links a request to its corresponding response.
