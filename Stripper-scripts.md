@@ -32,3 +32,17 @@ Inside the function, these parameters can be modified, but make sure they are re
 
 >[!important]
 >`replaceResponse` is a special parameter, it is not received when the function is called, and if it is not explicitly returned it will default to `false`.<br>This parameter tells the extension to replace the response on the fly before it reaches the client (if it is set to `true`). It is useful for certain bypasses such as [client-side bypass]() or [asymmetric encryption bypass](https://github.com/dfuribez/crypto-stripper/wiki/Bypassing-asymmetric-encryption), but be careful if the wrong response is sent to the client, an error may occur.
+
+
+# Examples where each parameter is used
+
+| Parameter       | Example where it is used       |
+| --------------- | ------------------------------ |
+| `body`            | [example1]()<br>[example2]()   |
+| `headers`         | [example1]()<br>[example2]()   |
+| `params`          | [example1]()<br>[example2]()   |
+| `statusCode`      | [example1]()<br>[example2]()   |
+| `reasonPhrase`    | [example1]()<br>[example2]()   |
+| `url`             | [example1]()<br>[example2]()   |
+| `messageId`       | [example1]()<br>[example2]()   |
+| `replaceResponse` | [example1]()<br>[example2]()   |
