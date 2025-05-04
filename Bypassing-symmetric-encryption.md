@@ -144,3 +144,42 @@ function saveKey(key, messageId) {
   fs.writeFileSync("keys", JSON.stringify(keys))
 }
 ```
+
+## Writing the response script
+Now that we have everything we need, let's write the response script. The only function we will implement is `decrypt`.
+
+First, let's write a function to read the key from the JSON file
+
+```js
+function readKey(messageId) {
+  let keys = JSON.parse(fs.readFileSync("keys"))
+  return keys[messageId] 
+}
+```
+
+Next, implement the `decrypt` function:
+
+```js
+// Crypto Stripper
+// Examples: https://github.com/dfuribez/crypto-stripper/wiki#examples
+
+let fs = require("fs");
+let CryptoJS = require("crypto-js")
+
+function decrypt(body, headers, params, statusCode, reasonPhrase, url, messageId) {
+  let replaceResponse = false;
+
+  // Read the key
+  let key = readKey(messageId)
+  console.error(key)
+  console.error(messageId)
+
+  // Decrypt the body
+  body = CryptoJS.AES.decrypt(body, key).toString(CryptoJS.enc.Utf8)
+  return [body, headers, params, statusCode, reasonPhrase, replaceResponse]
+}
+(...)
+```
+
+>[!important]
+>Make sure `replaceResponse`is set to `false`; otherwise, the client will receive the unencrypted response, which will cause an error in the application.
