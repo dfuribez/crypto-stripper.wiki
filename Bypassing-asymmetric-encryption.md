@@ -1,6 +1,3 @@
-# Bypassing asymmetric encryption
-
-
 # How does asymmetric encryption works?
 In asymmetric encryption, two keys are used: one public and one private.
 The public key is used to encrypt the message, while the private key is used to decrypt it.
@@ -13,6 +10,10 @@ There are two common situations:
 1. The public key is stored in the client-side application (web or mobile)
 2. The application makes a request to retrieve the current public key from the server
 
+> [!NOTE]  
+> Here we will only explore the scenario where the public key is shared via a request to the server.
+> If the key is hard-coded in the client the replacement can be done using Burp's match and replace feature or the browser's script override feature
+> For mobile applications, the app must be recompiled with the new key, or the key can be replaced using a tool like Frida.
 ## Steps
 
 1. Locate the public key.
@@ -26,16 +27,11 @@ There are two common situations:
 # Link to playground here
 
 ### Locating the public key
-
-> [!NOTE]  
-> Here we will only explore the scenario where the public key is shared via a request to the server.
-> If the key is hard-coded in the client the replacement can be done using Burp's match and replace feature or the browser's script override feature
-> For mobile applications, the app must be recompiled with the new key, or the key can be replaced using a tool like Frida.
-
 In this case, by inspecting the application, we can observe a request to `/handshake`. In the response we can find the public key
 
 <p align="center">
 <img src="https://github.com/user-attachments/assets/d3efc3d2-1d44-45de-95ba-5366a990792b">
+<div align="center"><i>/handshake</i> response</div>
 </p>
 
 ### Genereting new keys
@@ -210,4 +206,5 @@ Now we can intercept the request in plain text
 
 <p align="center">
 <img src="https://github.com/user-attachments/assets/6ef27534-2db9-4cdd-94b1-22e811618ff9">
+<div align="center">Request in plain text</div>
 </p>
