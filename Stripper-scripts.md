@@ -1,6 +1,8 @@
 >[!warning]
 >The extension invokes scripts using system commands and stores the request/response content inside a temporary file. Therefore, be cautious with the scripts you import into the extension.
 
+Stripper can use up to two different scripts: one to handle requests and another to handle responses. For simplicity, both scripts use the same template. Below it is a list of the parameters passed to the `encrypt` and `decrypt` functions:
+
 # Script parameters
 | Parameter    | Usage               | Type           | Example                                                                        | Description                                                                                                                                                               |
 |--------------|---------------------|----------------|--------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
