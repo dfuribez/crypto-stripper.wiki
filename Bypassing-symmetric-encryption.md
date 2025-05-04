@@ -183,3 +183,8 @@ function decrypt(body, headers, params, statusCode, reasonPhrase, url, messageId
 
 >[!important]
 >Make sure `replaceResponse`is set to `false`; otherwise, the client will receive the unencrypted response, which will cause an error in the application.
+
+<p align="center">
+<img src = "https://github.com/user-attachments/assets/feae8fb2-fcd7-4bf3-b19e-e8b3905b4be5">
+<div align="center">Decrypted request/response</div>
+</p>
