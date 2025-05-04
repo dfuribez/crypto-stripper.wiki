@@ -24,6 +24,8 @@ We will be focusing on the `Random KEY` section of the <a href="https://github.c
 
 ## Locating the key
 
+Upon inspecting the application, we can identify the function responsible for the encryption
+
 ```js
 async function randomKey(username, password) {
   var key = CryptoJS.lib.WordArray.random(32).toString()
@@ -51,3 +53,9 @@ async function randomKey(username, password) {
   document.getElementById("response").innerText = decrypted_response
 }
 ```
+
+Here, we can observe that:
+1. A random key is generated before each request.
+2. `password` and `username` are encrypted using this key.
+3. The `x-key` header is used to send the key to the server.
+4. The Server's response is encrypted using the same key.
