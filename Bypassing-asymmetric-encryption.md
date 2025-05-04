@@ -162,3 +162,46 @@ function decrypt(body, headers, params, statusCode, reasonPhrase, url, messageId
 
 (...)
 ```
+
+#### Encrypt function
+
+```js
+(...)
+// Function that perform encryption
+function encrypt(body, headers, params, statusCode, reasonPhrase, url, messageId) {
+    // if the endpoint is /handshake return the request as is
+    if (url.includes("/handshake")) {
+        return [body, headers, params, statusCode, reasonPhrase]
+    }
+
+    // Read the original public key
+    let originalKey = fs.readFileSync("originalKey")
+
+    let jsonBody = JSON.parse(body)
+
+    // Encrypt using the original public key
+    let rsaConfig = {
+        key: originalKey,
+        padding: crypto.constants.RSA_PKCS1_PADDING
+    }
+
+    let username = crypto.publicEncrypt(rsaConfig,
+        Buffer.from(jsonBody.username)
+    ).toString("base64");
+
+    let password = crypto.publicEncrypt(rsaConfig,
+        Buffer.from(jsonBody.password)
+    ).toString("base64");
+
+    console.error(jsonBody.username)
+    console.error(username)
+
+    jsonBody.username = username
+    jsonBody.password = password
+    
+    body = JSON.stringify(jsonBody)
+
+    return [body, headers, params, statusCode, reasonPhrase];
+}
+(...)
+```
