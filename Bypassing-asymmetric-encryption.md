@@ -205,3 +205,9 @@ function encrypt(body, headers, params, statusCode, reasonPhrase, url, messageId
 }
 (...)
 ```
+
+Now we can intercept the request in plain text
+
+<p align="center">
+<img src="https://github.com/user-attachments/assets/6ef27534-2db9-4cdd-94b1-22e811618ff9">
+</p>
