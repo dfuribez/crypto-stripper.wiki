@@ -106,3 +106,27 @@ function decrypt(body, headers, params, statusCode, reasonPhrase, url, messageId
     return [body, headers, params, statusCode, reasonPhrase, replaceResponse]
 }
 ```
+
+Finally, let's write the `encrypt` function. This function will re-encrypt the modified request before it is sent to the server.
+
+```js
+function encrypt(body, headers, params, statusCode, reasonPhrase, url, messageId) {
+  // Retrieve the key
+  let key = getHeaderValue(headers, "x-key");
+  console.error(key);
+
+  let jsonBody = JSON.parse(body)
+  
+  // Encrypt with the same key
+  jsonBody.username = CryptoJS.AES.encrypt(
+    jsonBody.username, key).toString()
+  jsonBody.password = CryptoJS.AES.encrypt(
+    jsonBody.password, key).toString()
+  
+  // Save the key for later use in the response script
+  saveKey(key, messageId)
+  // Stringify the new body
+  body = JSON.stringify(jsonBody)
+  return [body, headers, params, statusCode, reasonPhrase];
+}
+```
