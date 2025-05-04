@@ -7,5 +7,5 @@
 
 - [Bypassing asymmetric encryption](https://github.com/dfuribez/crypto-stripper/wiki/Bypassing-asymmetric-encryption)
 - Bypassing signature verification
-- Bypassing symmetric encryption
+- [Bypassing symmetric encryption](https://github.com/dfuribez/crypto-stripper/wiki/Bypassing-symmetric-encryption)
 - Using automatic tools
