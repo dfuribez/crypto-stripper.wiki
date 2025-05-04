@@ -133,3 +133,14 @@ function encrypt(body, headers, params, statusCode, reasonPhrase, url, messageId
 
 >[!important]
 >In `Stripper`, response and request scripts are independent, so the reponse script cannot access the request headers to retrieve the key.<br> This is where the `messageId` becomes useful, as it is a numeric value that links a request to its corresponding response.
+
+
+To store the key, we will save a JSON object to a file where the `messageId` is the key and the value is the corresponding encryption key.
+
+```js
+function saveKey(key, messageId) {
+  let keys = JSON.parse(fs.readFileSync("keys"))
+  keys[messageId] = key
+  fs.writeFileSync("keys", JSON.stringify(keys))
+}
+```
