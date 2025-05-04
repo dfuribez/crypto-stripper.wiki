@@ -59,3 +59,15 @@ Here, we can observe that:
 2. `password` and `username` are encrypted using this key.
 3. The `x-key` header is used to send the key to the server.
 4. The Server's response is encrypted using the same key.
+
+This can be confirmed by examining the request. 
+
+<p align="center">
+<img src="https://github.com/user-attachments/assets/a34fc5f0-a375-472d-bba6-daeb1ce6f71a">
+<div align="center">Encrypted request/response</div>
+</p>
+
+
+## Writing the request script
+Lets start writing the script responsible for handling the request.
+
