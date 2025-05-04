@@ -19,3 +19,5 @@ Since the first scenario is trivial, we will focus on the second one. There are 
 >[!note]
 >In this example we won't be forcing a static key.
 
+# Playground
+We will be focusing on the `Random KEY` section of the [playground](https://github.com/dfuribez/crypto-sripper-playground)
