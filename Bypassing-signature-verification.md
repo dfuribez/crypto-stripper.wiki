@@ -57,3 +57,8 @@ In the code above, we can identify:
 We can verify this by modifying the request and observing the server's response. If we change either the body or the value of the `x-key` header, the server responds with a 500 error. However, if we modify any other part of the request, we don't get the error.
 
 ## Writing the script
+
+Remember: the `encrypt` function modifies the request before it's sent to the server, while the `decrypt` function modifies how the request is displayed to the pentester. Since the request is already in plain text, we will leave the `decrypt` function unchanged.
+
+## The `encrypt` function
+
