@@ -9,3 +9,46 @@ Here, we will take a look at the `Signature` section of the [playground](https:/
 
 ## How the application is signing the request
 
+Upon inspecting the client's code, we can identify the function responsible for signing the request.
+
+```js
+async function signature(username, password) {
+  let key = "S3cr37";
+  let random = CryptoJS.lib.WordArray.random(10).toString()
+  let body = JSON.stringify({
+    username: username,
+    password: password,
+    source: "2"
+  });
+
+  let toBeSigned = random + key + body;
+
+  let signature = CryptoJS.SHA256(toBeSigned).toString();
+
+  let request = await fetch("signed", {
+    method: "post",
+    headers: {
+      "x-key": random,
+      "content-type": "application/json",
+      "x-signature": signature
+    },
+    body: body
+  })
+
+  if (request.status == 200) {
+    message = await request.text()
+  } else {
+    message = "server error"
+  }
+
+  document.getElementById("response").innerText = message
+}
+```
+
+In the code above, we can identify:
+
+1. The algorithm used for signing the data is `sha256`.
+2. The signature consist of three parts.
+   - A random string that is sent to the server in the `x-key`header.
+   - A constant string: `S3cr37`
+   - The stringified body
