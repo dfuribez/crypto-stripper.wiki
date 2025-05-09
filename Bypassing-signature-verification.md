@@ -62,3 +62,30 @@ Remember: the `encrypt` function modifies the request before it's sent to the se
 
 ## The `encrypt` function
 
+```js
+function encrypt(body, headers, params, statusCode, reasonPhrase, url, messageId) {
+    // Get the random value
+    let header = headers.filter(h => h.startsWith("x-key:"))
+    let xkeyValue = header[0].split(": ")[1]
+    console.error("Random: " + xkeyValue)
+
+    // Remove the header x-signature
+    let signatureHeader = headers.find(h => h.startsWith("x-signature:"))
+    headers.splice(headers.indexOf(signatureHeader), 1)
+
+    // Prepare the data to sign
+    let toSign = xkeyValue + "S3cr37" + body
+
+    console.error(toSign)
+
+    // Calculate the new signature
+    let newSignature = crypto.createHash("sha256").update(toSign).digest("hex")
+
+    console.error("new signature: " + newSignature)
+
+    // Set the header with the new signature
+    headers.push("x-signature:" + newSignature)
+
+    return [body, headers, params, statusCode, reasonPhrase];
+}
+```
