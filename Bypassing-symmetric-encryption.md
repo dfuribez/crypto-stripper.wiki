@@ -69,28 +69,14 @@ This can be confirmed by examining the request.
 
 
 ## Writing the request script
-Lets start writing the script responsible for handling the request.
-
-First lets retrieve the key. To do this, we need to filter the `headers` list using the following function
-
-```js
-function getHeaderValue(headers, name) {
-  for (let header of headers) {
-    if (header.startsWith(name)) {
-      return header.split(": ")[1]
-    }
-  }
-  return ""
-}
-```
-
-Next, lets implement the `decrypt` function. Remember, the result of this function is what you'll see as "plain text" inside the proxy and repeater.
+First we will implement the `decrypt` function. Remember, the result of this function is what you'll see as "plain text" inside the proxy and repeater.
 
 ```js
 function decrypt(body, headers, params, statusCode, reasonPhrase, url, messageId) {
     let replaceResponse = false;  // only used in responses
     // Retrieves the key
-    let key = getHeaderValue(headers, "x-key");
+    let xKeyHeader = headers.find(h => h.startsWith("x-key:"))
+    let key = xKeyHeader.split(": ")[1]
     console.error(key);
     let jsonBody = JSON.parse(body)
     
@@ -102,6 +88,7 @@ function decrypt(body, headers, params, statusCode, reasonPhrase, url, messageId
 
     // Stringify the new body
     body = JSON.stringify(jsonBody)
+    console.error(messageId)
 
     return [body, headers, params, statusCode, reasonPhrase, replaceResponse]
 }
@@ -112,7 +99,8 @@ Finally, let's write the `encrypt` function. This function will re-encrypt the m
 ```js
 function encrypt(body, headers, params, statusCode, reasonPhrase, url, messageId) {
   // Retrieve the key
-  let key = getHeaderValue(headers, "x-key");
+  let xKeyHeader = headers.find(h => h.startsWith("x-key:"))
+  let key = xKeyHeader.split(": ")[1]
   console.error(key);
 
   let jsonBody = JSON.parse(body)
