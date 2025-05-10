@@ -24,9 +24,7 @@ This function is called whenever the data needs to be displayed in plain text to
 This function is called before the request is sent to the server, as the plain-text request modified by the pentester needs to be re-encrypted for the server to process it correctly
 
 # Return values
-Both functions need to return the response/request data to recreate the new response/request.
-
-The expected parameters that must to be returned are: `body`, `headers`, `params`, `statusCode`, `reasonPhrase`, `replaceResponse`
+Both functions need to return enough data to recreate the new response/request, the expected parameters that must to be returned are, in this order: `body`, `headers`, `params`, `statusCode`, `reasonPhrase`, `replaceResponse`
 
 Inside the function, these parameters can be modified, but make sure they are returned with the same type as they were received, if no modification for a specific parameter is needed just return the original parameter.
 
