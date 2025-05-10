@@ -93,6 +93,9 @@ function decrypt(body, headers, params, statusCode, reasonPhrase, url, messageId
     return [body, headers, params, statusCode, reasonPhrase, replaceResponse]
 }
 ```
+>[!note]
+> Remember, you can use `console.error()` or `print("", file=sys.stderr)` to debug the script using the `Stripper Preview` tab. [Read more here.](https://github.com/dfuribez/crypto-stripper/wiki/Stripper-Preview).
+
 
 Finally, let's write the `encrypt` function. This function will re-encrypt the modified request before it is sent to the server.
 
