@@ -36,11 +36,11 @@ Inside the function, these parameters can be modified, but make sure they are re
 
 | Parameter       | Example where it is used       |
 | --------------- | ------------------------------ |
-| `body`            | [Bypassing asymmetric encryption](https://github.com/dfuribez/crypto-stripper/wiki/Bypassing-asymmetric-encryption)<br>[Bypassing signature verification](https://github.com/dfuribez/crypto-stripper/wiki/Bypassing-signature-verification)   |
-| `headers`         | [Bypassing signature verification](https://github.com/dfuribez/crypto-stripper/wiki/Bypassing-signature-verification)<br>[example2]()   |
+| `body`            | [Bypassing asymmetric encryption](https://github.com/dfuribez/crypto-stripper/wiki/Bypassing-asymmetric-encryption)<br>[Bypassing signature verification](https://github.com/dfuribez/crypto-stripper/wiki/Bypassing-signature-verification)<br>[Bypassing symmetric encryption](https://github.com/dfuribez/crypto-stripper/wiki/Bypassing-symmetric-encryption)   |
+| `headers`         | [Bypassing signature verification](https://github.com/dfuribez/crypto-stripper/wiki/Bypassing-signature-verification)<br>[Bypassing symmetric encryption](https://github.com/dfuribez/crypto-stripper/wiki/Bypassing-symmetric-encryption)   |
 | `params`          | [example1]()<br>[example2]()   |
 | `statusCode`      | [example1]()<br>[example2]()   |
 | `reasonPhrase`    | [example1]()<br>[example2]()   |
 | `url`             | [Bypassing asymmetric encryption](https://github.com/dfuribez/crypto-stripper/wiki/Bypassing-asymmetric-encryption)<br>[example2]()   |
-| `messageId`       | [example1]()<br>[example2]()   |
+| `messageId`       | [Bypassing symmetric encryption](https://github.com/dfuribez/crypto-stripper/wiki/Bypassing-symmetric-encryption)<br>[example2]()   |
 | `replaceResponse` | [Bypassing asymmetric encryption](https://github.com/dfuribez/crypto-stripper/wiki/Bypassing-asymmetric-encryption)<br>[example2]()   |
