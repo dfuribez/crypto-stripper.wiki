@@ -36,10 +36,6 @@ Both functions need to return enough data to recreate the new response/request, 
 
 Inside the function, these parameters can be modified, but make sure they are returned with the same type as they were received, if no modification for a specific parameter is needed just return the original parameter.
 
->[!important]
->`replaceResponse` is a special parameter, it is not received when the function is called, and if it is not explicitly returned it will default to `false`.<br>This parameter tells the extension to replace the response on the fly before it reaches the client (if it is set to `true`). It is useful for certain bypasses such as [client-side bypass]() or [asymmetric encryption bypass](https://github.com/dfuribez/crypto-stripper/wiki/Bypassing-asymmetric-encryption), but be careful if the wrong response is sent to the client, an error may occur.
-
-
 # Examples where each parameter is used
 
 | Parameter       | Example where it is used       |
@@ -51,4 +47,3 @@ Inside the function, these parameters can be modified, but make sure they are re
 | `reasonPhrase`    | [example1]()<br>[example2]()   |
 | `url`             | [Bypassing asymmetric encryption](https://github.com/dfuribez/crypto-stripper/wiki/Bypassing-asymmetric-encryption)<br>[example2]()   |
 | `messageId`       | [Bypassing symmetric encryption](https://github.com/dfuribez/crypto-stripper/wiki/Bypassing-symmetric-encryption)<br>[example2]()   |
-| `replaceResponse` | [Bypassing asymmetric encryption](https://github.com/dfuribez/crypto-stripper/wiki/Bypassing-asymmetric-encryption)<br>[example2]()   |
