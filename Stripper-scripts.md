@@ -36,6 +36,9 @@ Both functions need to return enough data to recreate the new response/request, 
 
 Inside the function, these parameters can be modified, but make sure they are returned with the same type as they were received, if no modification for a specific parameter is needed just return the original parameter.
 
+>[!important]
+>These values are used to generate the new request/response, so be careful with what you modify. For example, modifying the returned host parameter will cause the new request to be sent to that host instead of the original.
+
 # Examples where each parameter is used
 
 | Parameter       | Example where it is used       |
