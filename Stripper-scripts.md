@@ -29,7 +29,13 @@ This function is called whenever the data needs to be displayed in plain text to
 >[!important]
 >This function is only implemented in request scripts
 
-This function is called before the request is sent to the server, as the plain-text request modified by the pentester needs to be re-encrypted for the server to process it correctly
+This function is called before the request is sent to the server, as the plain-text request modified by the pentester needs to be re-encrypted for the server to process it correctly.
+
+Remember that `Stripper` can be used for more than just encryption bypass.  
+You can use this function to perform any action that needs to be done **before** the request is sent to the server, and that can be **transparent** to the pentester.  
+
+For example, tasks like refreshing a token, modifying headers, or injecting session data can all be handled here.
+
 
 # Return values
 Both functions need to return enough data to recreate the new response/request, the expected parameters that must to be returned are, in this order: `body`, `headers`, `params`, `statusCode`, `reasonPhrase`, `replaceResponse`
