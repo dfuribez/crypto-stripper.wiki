@@ -1,6 +1,6 @@
 # How to start?
 1. [Stripper configuration](https://github.com/dfuribez/crypto-stripper/wiki/Configuration)
-2. 
+2. [Stripper scripts](https://github.com/dfuribez/crypto-stripper/wiki/Stripper-scripts#script-parameters)
 3. 
 
 # Examples
