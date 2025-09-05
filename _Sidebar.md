@@ -1,7 +1,8 @@
 # How to start?
 1. [Stripper configuration](https://github.com/dfuribez/crypto-stripper/wiki/Configuration)
 2. [Stripper scripts](https://github.com/dfuribez/crypto-stripper/wiki/Stripper-scripts)
-3. 
+3. [Debugging with the Stripper preview](https://github.com/dfuribez/crypto-stripper/wiki/Stripper-Preview)
+
 
 # Examples
 
