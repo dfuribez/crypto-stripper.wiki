@@ -1,4 +1,4 @@
-v# Stripper custom headers
+# Stripper custom headers
 
 Crypto Stripper will add the custom header `X-Crypto-Stripper` to all requests and responses that are within the scope. For requests, this header is stripped before being sent to the server.
 
