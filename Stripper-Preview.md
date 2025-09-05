@@ -7,6 +7,9 @@
 
 The **Stripper Preview** is a tab that only appears when you select a request or response within the stripper scope.
 
+>[!note]
+>The first time you add an endpoint to the scope, Burp won't immediately show the `Stripper tab`. To fix this, switch to another request, then go back to the original request. You should now see the new `Stripper tab`.
+
 In this tab, you can test the script’s output and debug its behavior.
 
 ### 1. Request/Response Editor
