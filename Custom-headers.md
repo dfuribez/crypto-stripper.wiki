@@ -1,0 +1,2 @@
+# Stripper custom headers
+
