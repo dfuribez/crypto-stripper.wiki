@@ -156,6 +156,9 @@ function readKey(messageId) {
 
 Next, implement the `decrypt` function:
 
+>[!important]
+>Since the client expects the server response to be encrypted, use the `source` parameter to check if the source tool is the proxy; if so, return the original unencrypted response.
+
 ```js
 // Crypto Stripper
 // Examples: https://github.com/dfuribez/crypto-stripper/wiki#examples
