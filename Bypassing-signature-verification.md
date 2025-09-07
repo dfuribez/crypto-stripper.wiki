@@ -64,13 +64,14 @@ Remember: the `encrypt` function modifies the request before it's sent to the se
 
 ```js
 async function encrypt(body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, url, messageId, source) {
+  eventLog = ""
   // Get the random value
-  let header = headers.filter(h => h.startsWith("X-Key:"))
+  let header = headers.filter(h => h.toLowerCase().startsWith("x-key:"))
   let xkeyValue = header[0].split(": ")[1]
   console.error("Random: " + xkeyValue)
 
   // Remove the header x-signature
-  let signatureHeader = headers.find(h => h.startsWith("x-signature:"))
+  let signatureHeader = headers.find(h => h.toLowerCase().startsWith("x-signature:"))
   headers.splice(headers.indexOf(signatureHeader), 1)
 
   // Prepare the data to sign
@@ -85,6 +86,6 @@ async function encrypt(body, headers, urlParameters, httpMethod, host, port, sec
 
   // Set the header with the new signature
   headers.push("x-signature:" + newSignature)
-  return [body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase];
+  return [body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, eventLog];
 }
 ```
