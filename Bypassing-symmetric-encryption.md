@@ -162,12 +162,15 @@ Next, implement the `decrypt` function:
 
 let fs = require("fs");
 let CryptoJS = require("crypto-js")
-
 async function decrypt(body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, url, messageId, source) {
-  console.error("only use console.error to debug")
-  console.error("the use of console.log will cause the process to fail")
-
   eventLog = ""
+
+  // If the request is issued by the proxy
+  // return the original encrypted response
+  if (source == "proxy") {
+    return [body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, eventLog]
+  }
+
   // Read the key
   let key = readKey(messageId)
   console.error(key)
