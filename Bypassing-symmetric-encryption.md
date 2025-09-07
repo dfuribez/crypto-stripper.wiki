@@ -71,6 +71,9 @@ This can be confirmed by examining the request.
 ## Writing the request script
 First we will implement the `decrypt` function. Remember, the result of this function is what you'll see as "plain text" inside the proxy and repeater.
 
+>[!important]
+> To avoid unexpected behavior, always perform header string comparisons in lowercase.
+
 ```js
 async function decrypt(body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, url, messageId, source) {
   eventLog = ""
