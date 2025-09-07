@@ -100,11 +100,12 @@ async function decrypt(body, headers, urlParameters, httpMethod, host, port, sec
 Finally, let's write the `encrypt` function. This function will re-encrypt the modified request before it is sent to the server.
 
 ```js
-function encrypt(body, headers, params, statusCode, reasonPhrase, url, messageId) {
+async function encrypt(body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, url, messageId, source) {
+  eventLog = ""
+  
   // Retrieve the key
-  let xKeyHeader = headers.find(h => h.startsWith("x-key:"))
+  let xKeyHeader = headers.find(h => h.toLowerCase().startsWith("x-key:"))
   let key = xKeyHeader.split(": ")[1]
-  console.error(key);
 
   let jsonBody = JSON.parse(body)
   
@@ -118,7 +119,9 @@ function encrypt(body, headers, params, statusCode, reasonPhrase, url, messageId
   saveKey(key, messageId)
   // Stringify the new body
   body = JSON.stringify(jsonBody)
-  return [body, headers, params, statusCode, reasonPhrase];
+    console.error(messageId)
+
+  return [body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, eventLog];
 }
 ```
 
@@ -157,9 +160,11 @@ Next, implement the `decrypt` function:
 let fs = require("fs");
 let CryptoJS = require("crypto-js")
 
-function decrypt(body, headers, params, statusCode, reasonPhrase, url, messageId) {
-  let replaceResponse = false;
+async function decrypt(body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, url, messageId, source) {
+  console.error("only use console.error to debug")
+  console.error("the use of console.log will cause the process to fail")
 
+  eventLog = ""
   // Read the key
   let key = readKey(messageId)
   console.error(key)
@@ -167,8 +172,9 @@ function decrypt(body, headers, params, statusCode, reasonPhrase, url, messageId
 
   // Decrypt the body
   body = CryptoJS.AES.decrypt(body, key).toString(CryptoJS.enc.Utf8)
-  return [body, headers, params, statusCode, reasonPhrase, replaceResponse]
+  return [body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, eventLog]
 }
+
 (...)
 ```
 
