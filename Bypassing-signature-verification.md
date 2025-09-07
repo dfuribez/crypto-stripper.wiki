@@ -62,6 +62,10 @@ Remember: the `encrypt` function modifies the request before it's sent to the se
 
 ## The `encrypt` function
 
+
+>[!important]
+> To avoid unexpected behavior, always perform header string comparisons in lowercase.
+
 ```js
 async function encrypt(body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, url, messageId, source) {
   eventLog = ""
@@ -89,3 +93,6 @@ async function encrypt(body, headers, urlParameters, httpMethod, host, port, sec
   return [body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, eventLog];
 }
 ```
+
+>[!note]
+> Remember, you can use `console.error()` or `print("", file=sys.stderr)` to debug the script using the `Stripper Preview` tab. [Read more here.](https://github.com/dfuribez/crypto-stripper/wiki/Stripper-Preview).
