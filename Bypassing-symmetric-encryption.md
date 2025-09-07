@@ -72,25 +72,25 @@ This can be confirmed by examining the request.
 First we will implement the `decrypt` function. Remember, the result of this function is what you'll see as "plain text" inside the proxy and repeater.
 
 ```js
-function decrypt(body, headers, params, statusCode, reasonPhrase, url, messageId) {
-    let replaceResponse = false;  // only used in responses
-    // Retrieves the key
-    let xKeyHeader = headers.find(h => h.startsWith("x-key:"))
-    let key = xKeyHeader.split(": ")[1]
-    console.error(key);
-    let jsonBody = JSON.parse(body)
-    
-    // Decrypt the parameters with the key
-    jsonBody.username = CryptoJS.AES.decrypt(
-      jsonBody.username, key).toString(CryptoJS.enc.Utf8)
-    jsonBody.password = CryptoJS.AES.decrypt(
-      jsonBody.password, key).toString(CryptoJS.enc.Utf8)
+async function decrypt(body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, url, messageId, source) {
+  eventLog = ""
+  // Retrieves the key
+  let xKeyHeader = headers.find(h => h.toLowerCase().startsWith("x-key:"))
+  console.error(xKeyHeader)
+  let key = xKeyHeader.split(": ")[1]
+  console.error(key);
+  let jsonBody = JSON.parse(body)
+  
+  // Decrypt the parameters with the key
+  jsonBody.username = CryptoJS.AES.decrypt(
+    jsonBody.username, key).toString(CryptoJS.enc.Utf8)
+  jsonBody.password = CryptoJS.AES.decrypt(
+    jsonBody.password, key).toString(CryptoJS.enc.Utf8)
 
-    // Stringify the new body
-    body = JSON.stringify(jsonBody)
-    console.error(messageId)
-
-    return [body, headers, params, statusCode, reasonPhrase, replaceResponse]
+  // Stringify the new body
+  body = JSON.stringify(jsonBody)
+  console.error(messageId)
+  return [body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, eventLog]
 }
 ```
 >[!note]
