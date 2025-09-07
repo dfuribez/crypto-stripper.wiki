@@ -180,6 +180,13 @@ async function decrypt(body, headers, urlParameters, httpMethod, host, port, sec
 
 (...)
 ```
+Now, make sure to add the endpoint to the scope
+
+<p align="center">
+<img width="786" height="276" alt="image" src="https://github.com/user-attachments/assets/3073c325-bdcd-4c2b-81fa-b89884232917" />
+</p>
+
+After adding the endpoint to the scope, the `decrypt()` function will be called. Then, you will see the request in plain text. If you send the request, you will see the decrypted response.
 
 <p align="center">
 <img src = "https://github.com/user-attachments/assets/feae8fb2-fcd7-4bf3-b19e-e8b3905b4be5">
