@@ -24,7 +24,7 @@ We will be focusing on the `Random KEY` section of the <a href="https://github.c
 
 ## Locating the key
 
-Upon inspecting the application, we can identify the function responsible for the encryption
+By inspecting the client’s code, we can identify the function responsible for the encryption:
 
 ```js
 async function randomKey(username, password) {
