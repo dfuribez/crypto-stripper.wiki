@@ -40,3 +40,8 @@ async function clientSide(username, password) {
   document.getElementById("response").innerText = message;
 }
 ```
+
+From the code above, we can identify:
+
+1. The response needs return status code 200.
+2. The client expects the response to be the value `admin` encrypted using the key `supersecret`
