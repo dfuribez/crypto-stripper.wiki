@@ -45,3 +45,22 @@ From the code above, we can identify:
 
 1. The response needs return status code 200.
 2. The client expects the response to be the value `admin` encrypted using the key `supersecret`
+
+## Writing the response script
+
+```js
+async function decrypt(body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, url, messageId, source) {
+  console.error("only use console.error to debug")
+  console.error("the use of console.log will cause the process to fail")
+
+  eventLog = ""
+  intercept = null // null: follow proxy configuration, true: force interception, false: does not intercept
+
+  // Change the response status code
+  statusCode = 200
+
+  body = CryptoJS.AES.encrypt("admin", "supersecret").toString()
+
+  return [body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, eventLog, intercept]
+}
+```
