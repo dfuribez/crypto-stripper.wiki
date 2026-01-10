@@ -5,7 +5,7 @@ This presents a weakness: since we always have access to the client, we can (som
 # Implementations
 There are a few ways symmetric encryption can be implemented:
 1. Static key: the key is hardcoded and remains the same for every request.
-2. A new encryption key is created for each session or request. To allow the server to decrypt the incoming request, this key must be sent along with the request (through a custom HTTP header or embedded within the payload).
+2. A new encryption key is generated for each session or request. To allow the server to decrypt the incoming request, this key must be sent along with the request (through a custom HTTP header or embedded within the payload).
 
 Since the first scenario is trivial, we will focus on the second one. There are two possible approaches:
 
