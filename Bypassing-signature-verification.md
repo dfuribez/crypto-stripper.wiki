@@ -1,4 +1,4 @@
-Sometimes developers try to ensure the request hasn't been tampered with by signing it. As with encryption, this is a process that must be done on the client side so it can be bypassed.
+Sometimes developers try to ensure that a request hasn’t been tampered with by signing it. However, as with encryption, because this process occurs on the client side, it can be bypassed.
 
 # Steps
 1. Determine how the application is signing the requests.
