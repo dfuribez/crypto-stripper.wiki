@@ -3,7 +3,7 @@
 <img src="https://github.com/user-attachments/assets/eb5e690a-c7ee-404d-83f5-6a523c931d77">
 </p>
 
-## 1 Transformers
+## 1 Scripts
 Here you can select the scripts that will handle the transformations to perform on the requests and responses. You can enable the transformations by selecting the corresponding checkbox
 
 If the `Force interception of in-scope` checkbox is selected, all endpoints within the Stripper scope will be intercepted, even if the proxy is set not to intercept traffic
