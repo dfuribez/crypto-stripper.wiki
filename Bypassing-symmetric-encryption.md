@@ -1,5 +1,5 @@
 # How symmetric encryption works?
-In symmetric encryption, only one key is shared between the two parties, the same key is used to encrypt and decrypt the message.
+In symmetric encryption, the client and server share a single key that is used to encrypt and decrypt requests and responses.
 This presents a weakness: since we always have access to the client, we can (some times with some effort) obtain the key.
 
 # Implementations
