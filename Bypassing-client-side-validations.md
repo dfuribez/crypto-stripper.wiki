@@ -74,3 +74,4 @@ Now, make sure to add the endpoint to the scope
 <img width="786" height="276" alt="image" src="https://github.com/user-attachments/assets/3073c325-bdcd-4c2b-81fa-b89884232917" />
 </p>
 
+Next time the `Stripper` detects a response to that endpoint, the response will be automatically modified and returned to the client.
