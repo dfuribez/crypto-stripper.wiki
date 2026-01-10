@@ -9,7 +9,7 @@ Here, we will take a look at the `Signature` section of the [playground](https:/
 
 ## How the application is signing the request
 
-Upon inspecting the client's code, we can identify the function responsible for signing the request.
+By inspecting the client’s code, we can identify the function responsible for signing the request.
 
 ```js
 async function signature(username, password) {
