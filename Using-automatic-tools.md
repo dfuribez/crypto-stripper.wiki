@@ -66,3 +66,27 @@ async function decrypt(body, headers, urlParameters, httpMethod, host, port, sec
   return [body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, eventLog, intercept]
 }
 ```
+
+>[!note]
+> Remember, you can use `console.error()` or `print("", file=sys.stderr)` to debug the script using the `Stripper Preview` tab. [Read more here.](https://github.com/dfuribez/crypto-stripper/wiki/Stripper-Preview).
+
+### Encrypt function
+
+```js
+async function encrypt(body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, url, messageId, source) {
+  console.error("only use console.error to debug")
+  console.error("the use of console.log will cause the process to fail")
+
+  eventLog = ""
+
+  // Get the username from the path
+  var usernamePath = path.match(/path\/(.*?)\/login/)[1]
+  // Encrypt the username
+  var username = encodeURIComponent(CryptoJS.AES.encrypt(usernamePath, "secret").toString())
+
+  // Set the new path
+  path = "/path/" + username +  "/login"
+
+  return [body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, eventLog];
+}
+```
