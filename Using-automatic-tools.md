@@ -2,8 +2,8 @@ Once the request/response scripts are written and functional, Stripper is transp
 
 # Steps
 
-1. Write the corresponding request/response scripts.
-2. Integrate the extension with external tools if needed.
+1. Write the corresponding request and response scripts.
+2. Integrate the extension with external tools as needed.
 
 # Playground
 Here, we will take a look at the `User enumeration` section of the [playground](https://github.com/dfuribez/crypto-sripper-playground).
