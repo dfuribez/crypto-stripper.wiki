@@ -116,6 +116,9 @@ In this case, since the request comes from another source, at first there is no 
 2. Modify the decrypt function so if it detects this value, it does nothing to the request, sin it is already in plain text
 3. Have fun
 
+>[!important]
+> To avoid unexpected behavior, always perform header string comparisons in lowercase.
+
 ```js
 async function decrypt(body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, url, messageId, source) {
   console.error("only use console.error to debug")
