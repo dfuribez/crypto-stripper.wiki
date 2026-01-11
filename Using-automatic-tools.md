@@ -42,7 +42,7 @@ To define a URL using a regular expression, go to the Crypto Stripper main tab, 
 <img alt="Screenshot From 2026-01-10 21-53-28" src="https://github.com/user-attachments/assets/64187503-5804-4984-8e09-01db9179824a" />
 </p>
 
-This way the extension can recognize the path even when the username changes
+The extension is now able to identify the path regardless of changes to the username.
 
 
 ## Writing the request script
