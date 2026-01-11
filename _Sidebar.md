@@ -12,5 +12,5 @@
 - Bypassing asymmetric encryption
 - [Bypassing signature verification](https://github.com/dfuribez/crypto-stripper/wiki/Bypassing-signature-verification)
 - [Bypassing symmetric encryption](https://github.com/dfuribez/crypto-stripper/wiki/Bypassing-symmetric-encryption)
-- Using automatic tools
+- [Using automatic and external tools](https://github.com/dfuribez/crypto-stripper/wiki/Using-automatic-tools)
 - [Client-side bypass](https://github.com/dfuribez/crypto-stripper/wiki/Bypassing-client-side-validations)
