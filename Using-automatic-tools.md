@@ -102,16 +102,17 @@ Now that we have a functioning script and the path is within scope, when an encr
 <img alt="Screenshot From 2026-01-10 22-06-39" src="https://github.com/user-attachments/assets/44eb2912-8a11-441b-ae97-b436c3eb54f7" />
 </p>
 
-And you can interact with it as with any other normal request, Stripper will be working under the hood
+
+You can interact with it just like any other normal request; Stripper will be working under the hood.
 
 <p align="center">
 <img alt="Screenshot From 2026-01-10 21-27-46" src="https://github.com/user-attachments/assets/b406ad3a-ed8c-4cc8-8d80-1c00ba803d69" />
 </p>
 
 ### Integrating external tools
-But what if we want to use something like SQL Map, or FFUF?
+But what if we want to use tools like SQLMap or ffuf?
 
-In this case, since the request comes from another source, at first there is no way that the extension can identify if the request is being made either from the original source wich is encrypted or the external tool which sends the payloads in plain text.
+In this case, since the request comes from another source, there is initially no way for the extension to determine whether the request is coming from the original source—which is encrypted—or from an external tool that sends payloads in plain text.
 
 #### The workaround
 
