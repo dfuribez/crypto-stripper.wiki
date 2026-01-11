@@ -145,7 +145,9 @@ async function decrypt(body, headers, urlParameters, httpMethod, host, port, sec
 }
 ```
 
-`./ffuf -w common_usernames -u https://crypto-stripper-playground.local:3000/path/FUZZ/login -x http://127.0.0.1:8080 -H "x-key: crypto"`
+```bash
+./ffuf -w common_usernames -u https://crypto-stripper-playground.local:3000/path/FUZZ/login -x http://127.0.0.1:8080 -H "x-key: crypto"
+```
 
 <p align="center">
 <img alt="Screenshot From 2026-01-10 22-16-35" src="https://github.com/user-attachments/assets/274c6ac5-1d2b-4b96-9830-c75b859913fa" />
