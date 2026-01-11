@@ -1,0 +1,1 @@
+Once the request/response scripts are written and functional, Stripper is transparent to the pentester, since all the work occurs under the hood. This allows the use of automatic tools both within Burp itself and with external tools. You can use Stripper alongside tools such as SQLMap, your favorite fuzzer, intruder, and others.
