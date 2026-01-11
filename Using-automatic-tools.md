@@ -10,6 +10,8 @@ Here, we will take a look at the `User enumeration` section of the [playground](
 
 ## Write the corresponding script
 
+First, let’s take a look at the application’s source code:
+
 ```js
 async function enumeration(username, password) {
   let encUsername = encodeURIComponent(
@@ -23,17 +25,18 @@ async function enumeration(username, password) {
 }
 ```
 
-1. The username is encrypted using the key `secret`
-2. The username is being sent inside the url path.
+We can identify that:
+
+1. The username is encrypted using the key `secret`.
+2. The username is transmitted as part of the URL path.
 
 ## Before writing the script
-Since the username is being sent in the URL path, if we add the url to the scope using the contextual menu, the current url with the current username in it will be added so when the username changes the extension can't recognize the new url. To avoid this, the extension allows paths with regular extensions.
 
-`https://crypto-stripper-playground.local:3000/path/.*/login`
+Since the username is included in the URL path, adding the URL to the scope via the contextual menu will only add the current URL with the current username. When the username changes, the extension will not recognize the new URL. To address this, the extension supports defining paths using regular expressions.
 
-To add the url go to Stripper tab, in the scope section paste the regex and add it to the scope.
+The endpoint we want to add is `https://crypto-stripper-playground.local:3000/path/.*/login`
 
-
+To define a URL using a regular expression, go to the Crypto Stripper main tab, paste it in the `Scope` section, and add it to the scope.
 
 <p align="center">
 <img alt="Screenshot From 2026-01-10 21-53-28" src="https://github.com/user-attachments/assets/64187503-5804-4984-8e09-01db9179824a" />
