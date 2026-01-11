@@ -94,9 +94,9 @@ async function encrypt(body, headers, urlParameters, httpMethod, host, port, sec
 }
 ```
 
-Now that we have a functioning script and the path is in the scope when an encrypted request gets to burp it will automatically decrypt and re encrypted before it is sent to the server.
+Now that we have a functioning script and the path is within scope, when an encrypted request reaches Burp it is automatically decrypted, allowing it to be viewed in plain text and modified by the pentester, and then re‑encrypted before being sent to the server.
 
-This allows us to leverage tools like the Intruder, simply send to the intruder the decrypted request
+ This allows us to leverage tools such as **Intruder** by sending the decrypted request directly for further testing.
 
 <p align="center">
 <img alt="Screenshot From 2026-01-10 22-06-39" src="https://github.com/user-attachments/assets/44eb2912-8a11-441b-ae97-b436c3eb54f7" />
