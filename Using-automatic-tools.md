@@ -42,4 +42,24 @@ To add the url go to Stripper tab, in the scope section paste the regex and add 
 This way the extension can recognize the path even when the username changes
 
 
-## Writing the script
+## Writing the request script
+
+### Decrypt function
+
+```js
+async function decrypt(body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, url, messageId, source) {
+  console.error("only use console.error to debug")
+  console.error("the use of console.log will cause the process to fail")
+
+  eventLog = ""
+  intercept = null // null: follow proxy configuration, true: force interception, false: does not intercept
+
+  var usernamePath = path.match(/path\/(.*?)\/login/)[1]
+  var decodedUsername = decodeURIComponent(usernamePath, "base64")
+  var username = CryptoJS.AES.decrypt(decodedUsername, "secret").toString(CryptoJS.enc.Utf8)
+
+  path = "/path/" + username +  "/login"
+
+  return [body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, eventLog, intercept]
+}
+```
