@@ -2,8 +2,8 @@ Once the request/response scripts are written and functional, Stripper is transp
 
 # Steps
 
-1. Write the corresponding request/response scripts
-2. 
+1. Write the corresponding request/response scripts.
+2. Integrate the extension with external tools if needed.
 
 # Playground
 Here, we will take a look at the `User enumeration` section of the [playground](https://github.com/dfuribez/crypto-sripper-playground).
@@ -22,3 +22,24 @@ async function enumeration(username, password) {
   document.getElementById("response").innerText = response.message;
 }
 ```
+
+1. The username is encrypted using the key `secret`
+2. The username is being sent inside the url path.
+
+## Before writing the script
+Since the username is being sent in the URL path, if we add the url to the scope using the contextual menu, the current url with the current username in it will be added so when the username changes the extension can't recognize the new url. To avoid this, the extension allows paths with regular extensions.
+
+`https://crypto-stripper-playground.local:3000/path/.*/login`
+
+To add the url go to Stripper tab, in the scope section paste the regex and add it to the scope.
+
+
+
+<p align="center">
+<img width="715" height="361" alt="Screenshot From 2026-01-10 21-53-28" src="https://github.com/user-attachments/assets/64187503-5804-4984-8e09-01db9179824a" />
+</p>
+
+This way the extension can recognize the path even when the username changes
+
+
+## Writing the script
