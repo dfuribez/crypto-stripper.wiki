@@ -102,6 +102,8 @@ This allows us to leverage tools like the Intruder, simply send to the intruder 
 And you can interact with it as with any other normal request, Stripper will be working under the hood
 
 <p align="center">
-<img width="715" height="361" alt="Screenshot From 2026-01-10 21-53-28" src="https://github.com/user-attachments/assets/f284af1a-6c68-421c-843b-052e6d86d6a3" />
+<img alt="Screenshot From 2026-01-10 21-27-46" src="https://github.com/user-attachments/assets/b406ad3a-ed8c-4cc8-8d80-1c00ba803d69" />
 </p>
+
+
 
