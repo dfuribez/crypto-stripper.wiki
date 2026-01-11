@@ -54,10 +54,13 @@ async function decrypt(body, headers, urlParameters, httpMethod, host, port, sec
   eventLog = ""
   intercept = null // null: follow proxy configuration, true: force interception, false: does not intercept
 
+  // Get the username form the URL
   var usernamePath = path.match(/path\/(.*?)\/login/)[1]
+  // URL decode
   var decodedUsername = decodeURIComponent(usernamePath, "base64")
   var username = CryptoJS.AES.decrypt(decodedUsername, "secret").toString(CryptoJS.enc.Utf8)
 
+  // set the new path with the decrypted username
   path = "/path/" + username +  "/login"
 
   return [body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, eventLog, intercept]
