@@ -90,3 +90,18 @@ async function encrypt(body, headers, urlParameters, httpMethod, host, port, sec
   return [body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, eventLog];
 }
 ```
+
+Now that we have a functioning script and the path is in the scope when an encrypted request gets to burp it will automatically decrypt and re encrypted before it is sent to the server.
+
+This allows us to leverage tools like the Intruder, simply send to the intruder the decrypted request
+
+<p align="center">
+<img width="1041" height="522" alt="Screenshot From 2026-01-10 22-06-39" src="https://github.com/user-attachments/assets/44eb2912-8a11-441b-ae97-b436c3eb54f7" />
+</p>
+
+And you can interact with it as with any other normal request, Stripper will be working under the hood
+
+<p align="center">
+<img width="715" height="361" alt="Screenshot From 2026-01-10 21-53-28" src="https://github.com/user-attachments/assets/f284af1a-6c68-421c-843b-052e6d86d6a3" />
+</p>
+
