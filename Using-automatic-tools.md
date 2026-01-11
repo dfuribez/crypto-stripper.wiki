@@ -116,9 +116,9 @@ In this case, since the request comes from another source, there is initially no
 
 #### The workaround
 
-1. Send a value that inside the request that identifies that it comes from the external tool, like an additional HTTP header
-2. Modify the decrypt function so if it detects this value, it does nothing to the request, sin it is already in plain text
-3. Have fun
+1. Send a value within the request that identifies it as coming from the external tool, such as an additional HTTP header.
+2. Modify the decrypt function so that, if it detects this value, it does nothing to the request, since it is already in plain text.
+3. Have fun.
 
 >[!important]
 > To avoid unexpected behavior, always perform header string comparisons in lowercase.
