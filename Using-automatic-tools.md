@@ -105,5 +105,44 @@ And you can interact with it as with any other normal request, Stripper will be 
 <img alt="Screenshot From 2026-01-10 21-27-46" src="https://github.com/user-attachments/assets/b406ad3a-ed8c-4cc8-8d80-1c00ba803d69" />
 </p>
 
+### Integrating external tools
+But what if we want to use something like SQL Map, or FFUF?
 
+In this case, since the request comes from another source, at first there is no way that the extension can identify if the request is being made either from the original source wich is encrypted or the external tool which sends the payloads in plain text.
 
+#### The workaround
+
+1. Send a value that inside the request that identifies that it comes from the external tool, like an additional HTTP header
+2. Modify the decrypt function so if it detects this value, it does nothing to the request, sin it is already in plain text
+3. Have fun
+
+```js
+async function decrypt(body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, url, messageId, source) {
+  console.error("only use console.error to debug")
+  console.error("the use of console.log will cause the process to fail")
+
+  eventLog = ""
+  intercept = null // null: follow proxy configuration, true: force interception, false: does not intercept
+
+  // Look for the custom header
+  let xKeyHeader = headers.find(h => h.toLowerCase().startsWith("x-key:"))
+
+  if (xKeyHeader) {
+    // If the header is present, return the original request
+    return [body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, eventLog, intercept]
+  }
+
+  // Get the username form the URL
+  var usernamePath = path.match(/path\/(.*?)\/login/)[1]
+  // URL decode
+  var decodedUsername = decodeURIComponent(usernamePath, "base64")
+  var username = CryptoJS.AES.decrypt(decodedUsername, "secret").toString(CryptoJS.enc.Utf8)
+
+  // set the new path with the decrypted username
+  path = "/path/" + username +  "/login"
+
+  return [body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, eventLog, intercept]
+}
+```
+
+`./ffuf -w common_usernames -u https://crypto-stripper-playground.local:3000/path/FUZZ/login -x http://127.0.0.1:8080 -H "x-key: crypto"`
