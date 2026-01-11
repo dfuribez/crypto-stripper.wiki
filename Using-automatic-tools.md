@@ -36,7 +36,7 @@ To add the url go to Stripper tab, in the scope section paste the regex and add 
 
 
 <p align="center">
-<img width="715" height="361" alt="Screenshot From 2026-01-10 21-53-28" src="https://github.com/user-attachments/assets/64187503-5804-4984-8e09-01db9179824a" />
+<img alt="Screenshot From 2026-01-10 21-53-28" src="https://github.com/user-attachments/assets/64187503-5804-4984-8e09-01db9179824a" />
 </p>
 
 This way the extension can recognize the path even when the username changes
@@ -148,6 +148,6 @@ async function decrypt(body, headers, urlParameters, httpMethod, host, port, sec
 `./ffuf -w common_usernames -u https://crypto-stripper-playground.local:3000/path/FUZZ/login -x http://127.0.0.1:8080 -H "x-key: crypto"`
 
 <p align="center">
-<img width="1344" height="311" alt="Screenshot From 2026-01-10 22-16-35" src="https://github.com/user-attachments/assets/274c6ac5-1d2b-4b96-9830-c75b859913fa" />
+<img alt="Screenshot From 2026-01-10 22-16-35" src="https://github.com/user-attachments/assets/274c6ac5-1d2b-4b96-9830-c75b859913fa" />
 </p>
 
