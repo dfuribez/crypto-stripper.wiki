@@ -96,7 +96,7 @@ Now that we have a functioning script and the path is in the scope when an encry
 This allows us to leverage tools like the Intruder, simply send to the intruder the decrypted request
 
 <p align="center">
-<img width="1041" height="522" alt="Screenshot From 2026-01-10 22-06-39" src="https://github.com/user-attachments/assets/44eb2912-8a11-441b-ae97-b436c3eb54f7" />
+<img alt="Screenshot From 2026-01-10 22-06-39" src="https://github.com/user-attachments/assets/44eb2912-8a11-441b-ae97-b436c3eb54f7" />
 </p>
 
 And you can interact with it as with any other normal request, Stripper will be working under the hood
