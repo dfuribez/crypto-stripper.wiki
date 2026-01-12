@@ -77,36 +77,26 @@ openssl rsa -in privatekey.pem -out publickey.pub -pubout
 We will implement a response script, in Stripper's main tab, generate a new template (we will be using Java Script). Since this is a response script, the logic needs to be implemented inside the `decrypt` function
 
 ```js
-// Crypto Stripper
-// Examples: https://github.com/dfuribez/crypto-stripper/wiki#examples
-
-let fs = require("fs");
-
-let GENERATED_PUBLIC_KEY = `<generated public key here>`
-
 // Function that performs the decryption
-function decrypt(body, headers, params, statusCode, reasonPhrase, url, messageId) {
-    let replaceResponse = false;  // only used in responses
-    // make sure we only modify the response for /handshake
-    if (url.includes("/handshake")) {
-        replaceResponse = true
-        let jsonBody = JSON.parse(body)
-        let originalKey = jsonBody.publicKey
+// Learn more: https://github.com/dfuribez/crypto-stripper/wiki/Stripper-scripts
+async function decrypt(body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, url, messageId, source) {
+  console.error("only use console.error to debug")
+  console.error("the use of console.log will cause the process to fail")
 
-        // Store the original public key for later use
-        fs.writeFileSync("originalKey", originalKey)
+  eventLog = ""
+  intercept = null // null: follow proxy configuration, true: force interception, false: does not intercept
 
-        // Replace the public key
-        jsonBody.publicKey = GENERATED_PUBLIC_KEY
+  // If the endpoint is /handshake
+  if (url.includes("https://crypto-stripper-playground.local:3000/handshake")) {
+    var jsonBody = JSON.parse(body)
+    // Save the original key
+    fs.writeFileSync("originalKey", jsonBody.publicKey)
+    // Replace the key with the generated
+    body = JSON.stringify({publicKey: PUBLIC_KEY})
+  }
 
-        // Stringify the new body
-        body = JSON.stringify(jsonBody)
-    }
-    
-    return [body, headers, params, statusCode, reasonPhrase, replaceResponse]
+  return [body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, eventLog, intercept]
 }
-
-(...)
 ```
 
 >[!important]
