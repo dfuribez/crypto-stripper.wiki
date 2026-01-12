@@ -28,18 +28,18 @@ There are two common situations:
 # Playground
 Here, we will take a look at the `Signature` section of the [playground](https://github.com/dfuribez/crypto-sripper-playground).
 
-### Locating the public key
-In this case, by inspecting the application, we can observe a request to `/handshake`. In the response we can find the public key
+# Locating the public key
+By inspecting the application, we can observe a request to `/handshake` whose response includes the public key.
 
 <p align="center">
 <img src="https://github.com/user-attachments/assets/d3efc3d2-1d44-45de-95ba-5366a990792b">
 <div align="center"><i>/handshake</i> response</div>
 </p>
 
-### Genereting new keys
+# Genereting new keys
 Now that we know where the public key (our target) is, the next step is to generate a new public/private key pair.
 
-But first, we need to know the original key size. We will use openssl, save the key as key.pem, and then run the following command:
+But first, we need to know the original key size. We will use openssl. Save the key as key.pem, and then run the following command:
 
 ```sh{2}
 > openssl rsa -noout -text -pubin -in key
@@ -66,7 +66,7 @@ Modulus:
 Exponent: 65537 (0x10001)
 ```
 
-Now that we know the key size is 2048 bits, we can proceed to generate the keys. We will use the following `openssl` commands that will generate two files `privatekey.pem` and `publickey.pub`
+Given a key size of 2048 bits, we will use the following `openssl` commands to generate the private and public keys: `privatekey.pem` and `publickey.pub`.
 
 ```sh
 openssl genrsa -out privatekey.pem <length>
