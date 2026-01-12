@@ -120,49 +120,39 @@ From this point on, every request the client makes to `/handshake` returns the *
 Here, the decryption is done using the ***generated private key***
 
 ```js
-// Crypto Stripper
-// Examples: https://github.com/dfuribez/crypto-stripper/wiki#examples
+async function decrypt(body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, url, messageId, source) {
+  console.error("only use console.error to debug")
+  console.error("the use of console.log will cause the process to fail")
 
-let fs = require("fs");
+  eventLog = ""
+  intercept = null // null: follow proxy configuration, true: force interception, false: does not intercept
+  
+  // If the endpoint is /handshake return the original request
+  if (url.includes("https://crypto-stripper-playground.local:3000/handshake")) {
+    return [body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, eventLog, intercept]
+  }
 
-let crypto = require("crypto");
+  var jsonBody = JSON.parse(body);
 
-let GENERATED_PRIVATE_KEY = `<generated private key>`
+  // Decrypt using the generated private key
+  let password = Buffer.from(jsonBody.password, "base64");
+  let username = Buffer.from(jsonBody.username, "base64");
 
-// Function that performs the decryption
-function decrypt(body, headers, params, statusCode, reasonPhrase, url, messageId) {
-    let replaceResponse = false;  // only used in responses
-    // if the endpoint is /handshake return the request as is
-    if (url.includes("/handshake")) {
-        return [body, headers, params, statusCode, reasonPhrase, replaceResponse]
-    }
+  let decParams = {
+    key: GENERATED_PRIVATE_KEY,  // Generated private key
+    padding: crypto.constants.RSA_PKCS1_OAEP_PADDING,
+    oaepHash: "sha256",
+  };
 
-    let jsonBody = JSON.parse(body)
-    let rsaConfig = {
-        key: GENERATED_PRIVATE_KEY,  // use the generated private key
-        padding: crypto.constants.RSA_PKCS1_PADDING
-    }
-    // Decrypt the parameters
-    let username = crypto.privateDecrypt(rsaConfig,
-        Buffer.from(jsonBody.username, "base64")
-    ).toString()
+  let decPassword = crypto.privateDecrypt(decParams, password).toString();
+  let decUsername = crypto.privateDecrypt(decParams, username).toString();
 
-    let password = crypto.privateDecrypt(rsaConfig,
-        Buffer.from(jsonBody.password, "base64")
-    ).toString()
+  // Generate the new body with the decrypted data
+  body = JSON.stringify({ username: decUsername, password: decPassword });
 
-    console.error("dec: " + username)
-
-    // Generate and stringify the new body
-    jsonBody.password = password
-    jsonBody.username = username
-
-    body = JSON.stringify(jsonBody)
-
-    return [body, headers, params, statusCode, reasonPhrase, replaceResponse]
+  return [body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, eventLog, intercept]
 }
 
-(...)
 ```
 
 >[!note]
