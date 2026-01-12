@@ -14,6 +14,7 @@ There are two common situations:
 > Here we will only explore the scenario where the public key is shared via a request to the server.
 > If the key is hard-coded in the client the replacement can be done using Burp's match and replace feature or the browser's script override feature
 > For mobile applications, the app must be recompiled with the new key, or the key can be replaced using a tool like Frida.
+
 ## Steps
 
 1. Locate the public key.
@@ -24,7 +25,8 @@ There are two common situations:
    - Encrypt the request with the original public key before it is sent to the server
 5. Have fun
 
-# Link to playground here
+# Playground
+Here, we will take a look at the `Signature` section of the [playground](https://github.com/dfuribez/crypto-sripper-playground).
 
 ### Locating the public key
 In this case, by inspecting the application, we can observe a request to `/handshake`. In the response we can find the public key
