@@ -104,6 +104,13 @@ async function decrypt(body, headers, urlParameters, httpMethod, host, port, sec
 >[!note]
 > Remember, you can use `console.error()` or `print("", file=sys.stderr)` to debug the script using the `Stripper Preview` tab. [Read more here.](https://github.com/dfuribez/crypto-stripper/wiki/Stripper-Preview).
 
+Now, add the endpoint to the scope
+
+<p align="center">
+<img width="814" height="568" alt="Screenshot From 2027-01-10 21-53-28" src="https://github.com/user-attachments/assets/b7550e0e-e1bf-4260-a7e6-df34ddd2c5f8" />
+</p>
+
+
 From this point on, every request the client makes to `/handshake` returns the **generated public key**. As a result, any data encrypted with this key can be decrypted using the corresponding private key. We store the original public key so that we can encrypt the request again before forwarding it to the server.
 
 
@@ -117,6 +124,7 @@ Here, the decryption is done using the ***generated private key***
 // Examples: https://github.com/dfuribez/crypto-stripper/wiki#examples
 
 let fs = require("fs");
+
 let crypto = require("crypto");
 
 let GENERATED_PRIVATE_KEY = `<generated private key>`
