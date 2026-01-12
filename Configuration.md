@@ -14,3 +14,20 @@
 | 6 | Force intercept list | This is the list of the endpoints that will be intercepted even if the proxy is set not to intercept traffic |
 | 7 | Script templates | Here you can download the appropriate template in the language of your choice |
 | 8 | Settings | Here you can reset, import or export the current settings |
+
+# Adding endpoints to the scope
+
+## Via contextual menu
+
+This method adds the current endpoint to the selected scope. Regular expressions are not supported.
+
+<p align="center">
+<img src="https://github.com/user-attachments/assets/f7344844-43c2-491d-b1f3-62f0c7daaa7b" />
+</p>
+
+## Main tab
+In the main tab, each scope section includes a textbox for defining endpoints. This method supports regular expressions.
+
+<p align="center">
+<img src="https://github.com/user-attachments/assets/40fb461c-fc01-4aab-8114-ffb2be045684" />
+</p>
