@@ -107,8 +107,9 @@ async function decrypt(body, headers, urlParameters, httpMethod, host, port, sec
 From this point on, every request the client makes to `/handshake` returns the **generated public key**. As a result, any data encrypted with this key can be decrypted using the corresponding private key. We store the original public key so that we can encrypt the request again before forwarding it to the server.
 
 
-### Writing the request script
-#### Decrypt function
+## Writing the request script
+
+### Decrypt function
 Here, the decryption is done using the ***generated private key***
 
 ```js
