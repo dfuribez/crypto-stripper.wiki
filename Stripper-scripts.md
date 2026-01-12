@@ -48,15 +48,3 @@ The `eventLog` value is used to show a message in Burp's event log window, usefu
 
 >[!important]
 >These values are used to generate the new request/response, so be careful with what you modify. For example, modifying the returned host parameter will cause the new request to be sent to that host instead of the original.
-
-# Examples where each parameter is used
-
-| Parameter       | Example where it is used       |
-| --------------- | ------------------------------ |
-| `body`            | [Bypassing asymmetric encryption](https://github.com/dfuribez/crypto-stripper/wiki/Bypassing-asymmetric-encryption)<br>[Bypassing signature verification](https://github.com/dfuribez/crypto-stripper/wiki/Bypassing-signature-verification)<br>[Bypassing symmetric encryption](https://github.com/dfuribez/crypto-stripper/wiki/Bypassing-symmetric-encryption)   |
-| `headers`         | [Bypassing signature verification](https://github.com/dfuribez/crypto-stripper/wiki/Bypassing-signature-verification)<br>[Bypassing symmetric encryption](https://github.com/dfuribez/crypto-stripper/wiki/Bypassing-symmetric-encryption)   |
-| `params`          | [example1]()<br>[example2]()   |
-| `statusCode`      | [example1]()<br>[example2]()   |
-| `reasonPhrase`    | [example1]()<br>[example2]()   |
-| `url`             | [Bypassing asymmetric encryption](https://github.com/dfuribez/crypto-stripper/wiki/Bypassing-asymmetric-encryption)<br>[example2]()   |
-| `messageId`       | [Bypassing symmetric encryption](https://github.com/dfuribez/crypto-stripper/wiki/Bypassing-symmetric-encryption)<br>[example2]()   |
