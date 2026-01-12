@@ -69,11 +69,11 @@ Exponent: 65537 (0x10001)
 Given a key size of 2048 bits, we will use the following `openssl` commands to generate the private and public keys: `privatekey.pem` and `publickey.pub`.
 
 ```sh
-openssl genrsa -out privatekey.pem <length>
+openssl genrsa -out privatekey.pem 2048
 openssl rsa -in privatekey.pem -out publickey.pub -pubout
 ```
 
-### Forcing the client to use our key
+# Forcing the client to use our key
 We will implement a response script, in Stripper's main tab, generate a new template (we will be using Java Script). Since this is a response script, the logic needs to be implemented inside the `decrypt` function
 
 ```js
