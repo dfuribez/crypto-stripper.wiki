@@ -155,50 +155,45 @@ async function decrypt(body, headers, urlParameters, httpMethod, host, port, sec
 
 ```
 
->[!note]
-> Remember, you can use `console.error()` or `print("", file=sys.stderr)` to debug the script using the `Stripper Preview` tab. [Read more here.](https://github.com/dfuribez/crypto-stripper/wiki/Stripper-Preview).
-
-#### Encrypt function
+### Encrypt function
 
 ```js
-(...)
-// Function that perform encryption
-function encrypt(body, headers, params, statusCode, reasonPhrase, url, messageId) {
-    // if the endpoint is /handshake return the request as is
-    if (url.includes("/handshake")) {
-        return [body, headers, params, statusCode, reasonPhrase]
-    }
+async function encrypt(body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, url, messageId, source) {
+  console.error("only use console.error to debug")
+  console.error("the use of console.log will cause the process to fail")
 
-    // Read the original public key
-    let originalKey = fs.readFileSync("originalKey")
+  eventLog = ""
 
-    let jsonBody = JSON.parse(body)
+  // If the endpoint is /handshake return the original request
+  if (url.includes("https://crypto-stripper-playground.local:3000/handshake")) {
+    return [body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, eventLog, intercept]
+  }
 
-    // Encrypt using the original public key
-    let rsaConfig = {
-        key: originalKey,
-        padding: crypto.constants.RSA_PKCS1_PADDING
-    }
+  var jsonBody = JSON.parse(body)
 
-    let username = crypto.publicEncrypt(rsaConfig,
-        Buffer.from(jsonBody.username)
-    ).toString("base64");
+  var username = Buffer.from(jsonBody.username)
+  var password = Buffer.from(jsonBody.password)
 
-    let password = crypto.publicEncrypt(rsaConfig,
-        Buffer.from(jsonBody.password)
-    ).toString("base64");
+  // Read the original key
+  var originalPublicKey = fs.readFileSync("originalKey").toString()
 
-    console.error(jsonBody.username)
-    console.error(username)
+  // Encrypt using the original public key
+  var encParams = {
+    key: originalPublicKey,  // original public key
+    padding: crypto.constants.RSA_PKCS1_OAEP_PADDING,
+    oaepHash: "sha256",
+  };
 
-    jsonBody.username = username
-    jsonBody.password = password
-    
-    body = JSON.stringify(jsonBody)
+  var username = crypto.publicEncrypt(encParams, username).toString("base64")
+  var password = crypto.publicEncrypt(encParams, password).toString("base64")
 
-    return [body, headers, params, statusCode, reasonPhrase];
+  console.error(username)
+
+  // Generate the new body
+  body = JSON.stringify({username: username, password: password})
+
+  return [body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, eventLog];
 }
-(...)
 ```
 
 Now we can intercept the request in plain text
