@@ -74,6 +74,8 @@ openssl rsa -in privatekey.pem -out publickey.pub -pubout
 ```
 
 # Forcing the client to use our key
+
+## Writing the response script
 We will implement a response script, in Stripper's main tab, generate a new template (we will be using Java Script). Since this is a response script, the logic needs to be implemented inside the `decrypt` function
 
 ```js
@@ -99,8 +101,11 @@ async function decrypt(body, headers, urlParameters, httpMethod, host, port, sec
 }
 ```
 
->[!important]
-> Make sure `repaceResponse` is set to `true`; otherwise, Stripper will only modify the response inside the Repeater while the client will still receive the original response, causing the bypass to fail.
+>[!note]
+> Remember, you can use `console.error()` or `print("", file=sys.stderr)` to debug the script using the `Stripper Preview` tab. [Read more here.](https://github.com/dfuribez/crypto-stripper/wiki/Stripper-Preview).
+
+From this point on, every request the client makes to `/handshake` returns the **generated public key**. As a result, any data encrypted with this key can be decrypted using the corresponding private key. We store the original public key so that we can encrypt the request again before forwarding it to the server.
+
 
 ### Writing the request script
 #### Decrypt function
