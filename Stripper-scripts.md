@@ -38,7 +38,7 @@ For example, tasks like refreshing a token, modifying headers, or injecting sess
 
 
 # Return values
-Both functions need to return enough data to recreate the new response/request, the expected parameters that must to be returned are, in this order: `body`, `headers`, `urlParameters`, `httpMethod`, `host`, `port`, `secure`, `path`, `statusCode`, `reasonPhrase`, `eventLog`, `intercept`
+The expected parameters that must be returned are, in this order: `body`, `headers`, `urlParameters`, `httpMethod`, `host`, `port`, `secure`, `path`, `statusCode`, `reasonPhrase`, `eventLog`, `intercept`
 
 With the exception of `eventLog` and `intercept`, all returned parameters represent a portion of the original request/response. Any modification to these values will be reflected in the resulting request/response.
 
