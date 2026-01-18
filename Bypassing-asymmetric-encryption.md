@@ -79,14 +79,15 @@ openssl rsa -in privatekey.pem -out publickey.pub -pubout
 We will implement a response script, in Stripper's main tab, generate a new template (we will be using Java Script). Since this is a response script, the logic needs to be implemented inside the `decrypt` function
 
 ```js
-// Function that performs the decryption
-// Learn more: https://github.com/dfuribez/crypto-stripper/wiki/Stripper-scripts
 async function decrypt(body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, url, messageId, source) {
   console.error("only use console.error to debug")
   console.error("the use of console.log will cause the process to fail")
 
+  // addIssue("name", "details", "remediation", "background", "remediation background")
+  // setAnnotation(color.NONE, "Add your annotations here")
   eventLog = ""
   intercept = null // null: follow proxy configuration, true: force interception, false: does not intercept
+
 
   // If the endpoint is /handshake
   if (url.includes("https://crypto-stripper-playground.local:3000/handshake")) {
@@ -94,7 +95,8 @@ async function decrypt(body, headers, urlParameters, httpMethod, host, port, sec
     // Save the original key
     fs.writeFileSync("originalKey", jsonBody.publicKey)
     // Replace the key with the generated
-    body = JSON.stringify({publicKey: PUBLIC_KEY})
+    body = JSON.stringify({publicKey: GENERATED_PUBLIC_KEY})
+    setAnnotation(color.ORANGE, "Replaced key")
   }
 
   return [body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, eventLog, intercept]
