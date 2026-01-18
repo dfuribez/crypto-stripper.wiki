@@ -53,6 +53,8 @@ async function decrypt(body, headers, urlParameters, httpMethod, host, port, sec
   console.error("only use console.error to debug")
   console.error("the use of console.log will cause the process to fail")
 
+  // addIssue("name", "details", "remediation", "background", "remediation background")
+  // setAnnotation(color.NONE, "Add your annotations here")
   eventLog = ""
   intercept = null // null: follow proxy configuration, true: force interception, false: does not intercept
 
@@ -60,6 +62,7 @@ async function decrypt(body, headers, urlParameters, httpMethod, host, port, sec
   statusCode = 200
 
   body = CryptoJS.AES.encrypt("admin", "supersecret").toString()
+  setAnnotation(color.PINK, "Modified response")
 
   return [body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, eventLog, intercept]
 }
