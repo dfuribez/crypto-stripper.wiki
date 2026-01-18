@@ -104,7 +104,8 @@ async function decrypt(body, headers, urlParameters, httpMethod, host, port, sec
 ```
 
 >[!note]
-> Remember, you can use `console.error()` or `print("", file=sys.stderr)` to debug the script using the `Stripper Preview` tab. [Read more here.](https://github.com/dfuribez/crypto-stripper/wiki/Stripper-Preview).
+> Remember, you can use `console.error()` or `print("", file=sys.stderr)`, `addIssue()` or `setAnnotation()` to debug the script using the `Stripper Preview` tab. [Read more here.](https://github.com/dfuribez/crypto-stripper/wiki/Stripper-Preview).
+>The function 
 
 Now, add the endpoint to the scope
 
