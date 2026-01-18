@@ -76,7 +76,14 @@ First we will implement the `decrypt` function. Remember, the result of this fun
 
 ```js
 async function decrypt(body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, url, messageId, source) {
+  console.error("only use console.error to debug")
+  console.error("the use of console.log will cause the process to fail")
+
+  // addIssue("name", "details", "remediation", "background", "remediation background")
+  // setAnnotation(color.NONE, "Add your annotations here")
   eventLog = ""
+  intercept = null // null: follow proxy configuration, true: force interception, false: does not intercept
+
   // Retrieves the key
   let xKeyHeader = headers.find(h => h.toLowerCase().startsWith("x-key:"))
   console.error(xKeyHeader)
@@ -93,7 +100,8 @@ async function decrypt(body, headers, urlParameters, httpMethod, host, port, sec
   // Stringify the new body
   body = JSON.stringify(jsonBody)
   console.error(messageId)
-  return [body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, eventLog]
+
+  return [body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, eventLog, intercept]
 }
 ```
 >[!note]
@@ -104,8 +112,13 @@ Finally, let's write the `encrypt` function. This function will re-encrypt the m
 
 ```js
 async function encrypt(body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, url, messageId, source) {
+  console.error("only use console.error to debug")
+  console.error("the use of console.log will cause the process to fail")
+
+  // addIssue("name", "details", "remediation", "background", "remediation background")
+  // setAnnotation(color.GREEN, "Add your annotations here")
   eventLog = ""
-  
+
   // Retrieve the key
   let xKeyHeader = headers.find(h => h.toLowerCase().startsWith("x-key:"))
   let key = xKeyHeader.split(": ")[1]
@@ -123,6 +136,8 @@ async function encrypt(body, headers, urlParameters, httpMethod, host, port, sec
   // Stringify the new body
   body = JSON.stringify(jsonBody)
     console.error(messageId)
+
+  setAnnotation(color.GREEN, "Decrypted request")
 
   return [body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, eventLog];
 }
