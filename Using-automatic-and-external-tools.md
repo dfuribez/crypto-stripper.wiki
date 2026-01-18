@@ -54,6 +54,8 @@ async function decrypt(body, headers, urlParameters, httpMethod, host, port, sec
   console.error("only use console.error to debug")
   console.error("the use of console.log will cause the process to fail")
 
+  // addIssue("name", "details", "remediation", "background", "remediation background")
+  // setAnnotation(color.NONE, "Add your annotations here")
   eventLog = ""
   intercept = null // null: follow proxy configuration, true: force interception, false: does not intercept
 
@@ -62,6 +64,8 @@ async function decrypt(body, headers, urlParameters, httpMethod, host, port, sec
   // URL decode
   var decodedUsername = decodeURIComponent(usernamePath, "base64")
   var username = CryptoJS.AES.decrypt(decodedUsername, "secret").toString(CryptoJS.enc.Utf8)
+
+  setAnnotation(color.RED, "Decrypted request")
 
   // set the new path with the decrypted username
   path = "/path/" + username +  "/login"
@@ -80,6 +84,8 @@ async function encrypt(body, headers, urlParameters, httpMethod, host, port, sec
   console.error("only use console.error to debug")
   console.error("the use of console.log will cause the process to fail")
 
+  // addIssue("name", "details", "remediation", "background", "remediation background")
+  // setAnnotation(color.GREEN, "Add your annotations here")
   eventLog = ""
 
   // Get the username from the path
@@ -89,6 +95,8 @@ async function encrypt(body, headers, urlParameters, httpMethod, host, port, sec
 
   // Set the new path
   path = "/path/" + username +  "/login"
+  setAnnotation(color.RED, "Re-encrypted request")
+
 
   return [body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, eventLog];
 }
@@ -128,14 +136,15 @@ async function decrypt(body, headers, urlParameters, httpMethod, host, port, sec
   console.error("only use console.error to debug")
   console.error("the use of console.log will cause the process to fail")
 
+  // addIssue("name", "details", "remediation", "background", "remediation background")
+  // setAnnotation(color.NONE, "Add your annotations here")
   eventLog = ""
   intercept = null // null: follow proxy configuration, true: force interception, false: does not intercept
 
-  // Look for the custom header
   let xKeyHeader = headers.find(h => h.toLowerCase().startsWith("x-key:"))
 
   if (xKeyHeader) {
-    // If the header is present, return the original request
+    setAnnotation(color.MAGENTA, "External tool")
     return [body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, eventLog, intercept]
   }
 
@@ -144,6 +153,8 @@ async function decrypt(body, headers, urlParameters, httpMethod, host, port, sec
   // URL decode
   var decodedUsername = decodeURIComponent(usernamePath, "base64")
   var username = CryptoJS.AES.decrypt(decodedUsername, "secret").toString(CryptoJS.enc.Utf8)
+
+  setAnnotation(color.RED, "Decrypted request")
 
   // set the new path with the decrypted username
   path = "/path/" + username +  "/login"
