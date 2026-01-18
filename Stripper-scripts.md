@@ -36,6 +36,12 @@ You can use this function to perform any action that needs to be done **before**
 
 For example, tasks like refreshing a token, modifying headers, or injecting session data can all be handled here.
 
+# Functions
+Two functions can be called inside the scripts:
+
+`addIssue("name", "details", "remediation", "background", "remediation background")`
+`setAnnotation(color.NONE, "Add your annotations here")`
+
 
 # Return values
 The expected parameters that must be returned are, in this order: `body`, `headers`, `urlParameters`, `httpMethod`, `host`, `port`, `secure`, `path`, `statusCode`, `reasonPhrase`, `eventLog`, `intercept`
