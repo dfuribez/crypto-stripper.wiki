@@ -126,14 +126,16 @@ async function decrypt(body, headers, urlParameters, httpMethod, host, port, sec
   console.error("only use console.error to debug")
   console.error("the use of console.log will cause the process to fail")
 
+  // addIssue("name", "details", "remediation", "background", "remediation background")
+  // setAnnotation(color.NONE, "Add your annotations here")
   eventLog = ""
   intercept = null // null: follow proxy configuration, true: force interception, false: does not intercept
-  
+
   // If the endpoint is /handshake return the original request
   if (url.includes("https://crypto-stripper-playground.local:3000/handshake")) {
+    setAnnotation(color.RED, "asda")
     return [body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, eventLog, intercept]
   }
-
   var jsonBody = JSON.parse(body);
 
   // Decrypt using the generated private key
@@ -154,7 +156,6 @@ async function decrypt(body, headers, urlParameters, httpMethod, host, port, sec
 
   return [body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, eventLog, intercept]
 }
-
 ```
 
 ### Encrypt function
@@ -164,6 +165,8 @@ async function encrypt(body, headers, urlParameters, httpMethod, host, port, sec
   console.error("only use console.error to debug")
   console.error("the use of console.log will cause the process to fail")
 
+  // addIssue("name", "details", "remediation", "background", "remediation background")
+  //setAnnotation(color.GREEN, "Add your annotations here")
   eventLog = ""
 
   // If the endpoint is /handshake return the original request
