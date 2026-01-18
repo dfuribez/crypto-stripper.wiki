@@ -68,7 +68,13 @@ Remember: the `encrypt` function modifies the request before it's sent to the se
 
 ```js
 async function encrypt(body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, url, messageId, source) {
+  console.error("only use console.error to debug")
+  console.error("the use of console.log will cause the process to fail")
+
+  // addIssue("name", "details", "remediation", "background", "remediation background")
+  // setAnnotation(color.GREEN, "Add your annotations here")
   eventLog = ""
+
   // Get the random value
   let header = headers.filter(h => h.toLowerCase().startsWith("x-key:"))
   let xkeyValue = header[0].split(": ")[1]
@@ -90,6 +96,8 @@ async function encrypt(body, headers, urlParameters, httpMethod, host, port, sec
 
   // Set the header with the new signature
   headers.push("x-signature:" + newSignature)
+  setAnnotation(color.MAGENTA, "New calculated signature")
+
   return [body, headers, urlParameters, httpMethod, host, port, secure, path, statusCode, reasonPhrase, eventLog];
 }
 ```
